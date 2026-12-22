@@ -1,0 +1,23 @@
+{
+    "code": 0,
+    "message": "OK",
+    "request_id": "test-request-001",
+    "data": {
+        "list": [
+            {
+                "campaign_id": "1800000000000001",
+                "campaign_name": "Traffic campaign",
+                "objective_type": "TRAFFIC",
+                "operation_status": "ENABLE",
+                "budget_mode": "BUDGET_MODE_TOTAL",
+                "budget": 500.0
+            }
+        ],
+        "page_info": {
+            "page": 1,
+            "page_size": 100,
+            "total_number": 1,
+            "total_page": 1
+        }
+    }
+}

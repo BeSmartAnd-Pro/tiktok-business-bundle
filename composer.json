@@ -1,0 +1,49 @@
+{
+    "name": "besmartand-pro/tiktok-business-bundle",
+    "description": "Symfony integration for the TikTok Business SDK.",
+    "type": "symfony-bundle",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.4 <8.6",
+        "besmartand-pro/tiktok-business-sdk": "^0.1",
+        "nyholm/psr7": "^1.8.3",
+        "symfony/config": "~7.4.0 || ~8.1.0 || ~8.2.0",
+        "symfony/dependency-injection": "~7.4.0 || ~8.1.0 || ~8.2.0",
+        "symfony/http-client": "~7.4.0 || ~8.1.0 || ~8.2.0",
+        "symfony/http-kernel": "~7.4.0 || ~8.1.0 || ~8.2.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5",
+        "phpstan/phpstan": "^2.4",
+        "squizlabs/php_codesniffer": "^4.0.4",
+        "slevomat/coding-standard": "^8.32",
+        "symfony/yaml": "~7.4.0 || ~8.1.0 || ~8.2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "BeSmartAndPro\\TikTokBusinessBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BeSmartAndPro\\TikTokBusinessBundle\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "find src tests tools -name \"*.php\" -print0 | xargs -0 -n1 php -l",
+        "cs": "phpcs",
+        "cs-fix": "phpcbf",
+        "stan": "phpstan analyse --memory-limit=512M",
+        "test": "phpunit",
+        "check": [
+            "@lint",
+            "@cs",
+            "@stan",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    }
+}

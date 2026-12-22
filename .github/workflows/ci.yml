@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  COMPOSER_ROOT_VERSION: 0.1.0
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.4', '8.5']
+        symfony: ['7.4', '8.1', '8.2']
+    name: PHP ${{ matrix.php }} / Symfony ${{ matrix.symfony }} / SDK checkout
+    defaults:
+      run:
+        working-directory: tiktok-business-bundle
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          path: tiktok-business-bundle
+          persist-credentials: false
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          repository: ${{ vars.TIKTOK_SDK_REPOSITORY || format('{0}/tiktok-business-sdk', github.repository_owner) }}
+          ref: ${{ vars.TIKTOK_SDK_REF }}
+          token: ${{ secrets.TIKTOK_SDK_READ_TOKEN || github.token }}
+          path: tiktok-business-sdk
+          persist-credentials: false
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: php tools/composer-manifest.php local "${{ matrix.symfony }}"
+      - env:
+          COMPOSER: composer.local.json
+        run: |
+          composer validate --strict
+          composer install --prefer-dist --no-interaction --no-progress
+          composer check
+          composer audit
+
+  published-sdk:
+    if: vars.TIKTOK_SDK_PUBLISHED == 'true'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        symfony: ['7.4', '8.1', '8.2']
+    name: Symfony ${{ matrix.symfony }} / published SDK
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - uses: shivammathur/setup-php@5f1304b0609e3fa262f44beac993bd4bafd5ce26 # v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer:v2
+      - run: composer validate --strict
+      - run: php tools/composer-manifest.php published "${{ matrix.symfony }}"
+      - env:
+          COMPOSER: composer.local.json
+        run: |
+          composer validate --strict
+          composer install --prefer-dist --no-interaction --no-progress
+          composer check
+          composer audit

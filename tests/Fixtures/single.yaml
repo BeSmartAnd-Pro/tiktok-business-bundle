@@ -1,0 +1,7 @@
+tiktok_business:
+  account:
+    app_id: '%env(TIKTOK_APP_ID)%'
+    app_secret: '%env(TIKTOK_APP_SECRET)%'
+    access_token: '%env(TIKTOK_ACCESS_TOKEN)%'
+    advertiser_id: '%env(TIKTOK_ADVERTISER_ID)%'
+    redirect_uri: '%env(TIKTOK_REDIRECT_URI)%'

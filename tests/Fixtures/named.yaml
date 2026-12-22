@@ -1,0 +1,9 @@
+tiktok_business:
+  default_client: europe
+  clients:
+    europe:
+      access_token: '%env(TIKTOK_EU_TOKEN)%'
+    america:
+      access_token: '%env(TIKTOK_US_TOKEN)%'
+  http:
+    transport: test.override_transport
